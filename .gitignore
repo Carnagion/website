@@ -1,5 +1,2 @@
-# Cargo compilation output
-target/
-
 # Generated site
-.html/
+.html
