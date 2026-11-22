@@ -1,0 +1,114 @@
+// Somewhat hacky helper for converting `content` to `str`, mainly intended for `document.title` and `document.description`.
+#let stringify(value) = if type(value) != content {
+    none
+} else if value.has("text") {
+    value.text
+} else if value.has("children") {
+    value.children.map(stringify).join()
+} else if value.has("child") {
+    stringify(value.child)
+} else if value.has("body") {
+    stringify(value.body)
+} else if repr(value.func()) == "space" {
+    " "
+} else {
+    none
+}
+
+#let this() = {
+    let n = counter(document).get().last()
+    query(document).map(doc => doc.location()).at(n - 1, default: here())
+}
+
+#let webpage(content) = {
+    set document(author: "Indraneel Mahendrakumar")
+
+    show line.where(length: 100%, end: none): html.hr()
+
+    // NOTE: Since queries match across all documents in bundled export, we need to reset the footnote counter
+    //       back to 0 for each document so that footnote numbers do not increment globally.
+    counter(footnote).update(0)
+    show footnote: context {
+        let i = str(counter(footnote).get().last())
+        super(html.a(id: "footnoteref-" + i, href: "#footnote-" + i, i))
+    }
+
+    set raw(tab-size: 4, syntaxes: ("../assets/themes/rust.sublime-syntax",))
+    show raw.where(block: true): set raw(theme: "../assets/themes/gruvbox.tmtheme")
+
+    html.html({
+        html.head({
+            html.meta(name: "charset", content: "utf-8")
+            html.meta(name: "viewport", content: "width=device-width, initial-scale=1.0")
+            context {
+                html.title(document.title)
+                if document.description != none {
+                    html.meta(name: "description", content: stringify(document.description))
+                }
+                html.meta(name: "author", content: document.author.join(", "))
+            }
+
+            let assets = json(bytes(sys.inputs.at("assets", default: "[]")))
+            let css = assets.filter(p => p.ends-with(".css"))
+            for path in css {
+                html.link(href: "/" + path, rel: "stylesheet")
+            }
+        })
+
+        html.body({
+            html.header(html.nav[
+                - #link("/")[About]
+                - #link("/blog")[Ramblings]
+            ])
+
+            html.main(html.article({
+                html.header({
+                    std.title()
+                    context if document.description != none {
+                        html.p(class: "subtitle", document.description)
+                    }
+                    line(length: 100%)
+                })
+
+                content
+
+                context {
+                    // NOTE: Since queries match across all documents in bundled export, we need to filter out footnotes
+                    //       that do not belong to the current document.
+                    let footnotes = query(selector(footnote).within(this()))
+                    if footnotes.len() > 0 {
+                        line(length: 100%)
+                        html.section(class: "footnotes", html.ol(for (i, f) in footnotes.enumerate() {
+                            let i = str(i + 1)
+                            let backref = html.a(href: "#footnoteref-" + i, class: "backref", sym.arrow.l.hook)
+                            html.li(id: "footnote-" + i)[#f.body #backref]
+                        }))
+                    }
+                }
+            }))
+
+            html.footer(html.nav[
+                - #link("#top")[Back to top #sym.arrow.t]
+                - #link("https://github.com/Carnagion/carnagion.github.io")[Code for this website]
+            ])
+        })
+    })
+}
+
+#set document(title: [Hello! #emoji.hand.wave])
+
+#show: webpage
+
+I'm Indraneel#footnote[Pronounced #link("https://en.wikipedia.org/wiki/Help:IPA/Hindi_and_Urdu")[ɪndrəniːl].], a programmer, musician, and recent-ish graduate from the #link("https://www.nottingham.ac.uk/")[University of Nottingham]. I currently work as a data engineer in Zürich \u{1f1e8}\u{1f1ed}.
+
+= Contact
+
+In order of preference:
+
+/ Discord: #link("https://discord.com/users/carnagion")[`carnagion`]
+/ E-mail: #link("mailto:indraneel.mahendrakumar@gmail.com")[`indraneel.mahendrakumar@gmail.com`]
+
+Other platforms that I frequent but where I almost certainly will not respond to any attempts at communication unless it's about something I've worked on or I already know you:
+
+/ GitHub: #link("https://github.com/Carnagion")[`Carnagion`]
+/ Steam: #link("https://steamcommunity.com/id/Carnagion/")[`Carnagion`]
