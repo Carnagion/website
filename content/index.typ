@@ -23,8 +23,6 @@
 #let webpage(content) = {
     set document(author: "Indraneel Mahendrakumar")
 
-    show line.where(length: 100%, end: none): html.hr()
-
     // NOTE: Since queries match across all documents in bundled export, we need to reset the footnote counter
     //       back to 0 for each document so that footnote numbers do not increment globally.
     counter(footnote).update(0)
@@ -67,7 +65,7 @@
                     context if document.description != none {
                         html.p(class: "subtitle", document.description)
                     }
-                    line(length: 100%)
+                    divider()
                 })
 
                 content
@@ -77,7 +75,7 @@
                     //       that do not belong to the current document.
                     let footnotes = query(selector(footnote).within(this()))
                     if footnotes.len() > 0 {
-                        line(length: 100%)
+                        divider()
                         html.section(class: "footnotes", html.ol(for (i, f) in footnotes.enumerate() {
                             let i = str(i + 1)
                             let backref = html.a(href: "#footnoteref-" + i, class: "backref", sym.arrow.l.hook)
@@ -111,4 +109,4 @@ In order of preference:
 Other platforms that I frequent but where I almost certainly will not respond to any attempts at communication unless it's about something I've worked on or I already know you:
 
 / GitHub: #link("https://github.com/Carnagion")[`Carnagion`]
-/ Steam: #link("https://steamcommunity.com/id/Carnagion/")[`Carnagion`]
+/ Steam: #link("https://steamcommunity.com/id/Carnagion")[`Carnagion`]
