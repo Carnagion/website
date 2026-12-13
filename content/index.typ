@@ -79,7 +79,7 @@
                         html.section(class: "footnotes", html.ol(for (i, f) in footnotes.enumerate() {
                             let i = str(i + 1)
                             let backref = html.a(href: "#footnoteref-" + i, class: "backref", sym.arrow.l.hook)
-                            html.li(id: "footnote-" + i)[#f.body #backref]
+                            html.li(id: "footnote-" + i, html.p[#f.body #backref])
                         }))
                     }
                 }
