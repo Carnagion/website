@@ -90,7 +90,7 @@
 
             html.footer(html.nav[
                 - #link("#top")[Back to top #sym.arrow.t]
-                - #link("https://github.com/Carnagion/carnagion.github.io")[Code for this website]
+                - #link("https://github.com/Carnagion/website")[Code for this website]
             ])
         })
     })
