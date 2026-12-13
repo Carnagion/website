@@ -50,7 +50,12 @@ All my reviews are available as an #link("/music/reviews/atom.xml")[Atom feed].
         status: status,
     )) <review>]
 
-    webpage(content)
+    webpage({
+        coverart(album: album, artist: artist)
+        html.p(class: ("subtitle", "center"))[Rating: #rating]
+
+        content
+    })
 }
 
 #html.ol(class: ("posts", "reviews"), context {
@@ -61,18 +66,20 @@ All my reviews are available as an #link("/music/reviews/atom.xml")[Atom feed].
         .rev()
     for review in reviews {
         let published = review.status.published
-        html.li[
+        html.li(class: "center")[
             #coverart(album: review.album, artist: review.artist)
 
             == #link(label(review.path))[#emph(review.album) #sym.dot.c #review.artist]
 
-            #html.time(
-                class: "published-at",
-                datetime: published,
-                published.display("[day padding:none] [month repr:long] [year]"),
-            )
-            *#sym.dot.c*
-            Rating: #review.rating
+            #html.p(class: "subtitle")[
+                #html.time(
+                    class: "published-at",
+                    datetime: published,
+                    published.display("[day padding:none] [month repr:long] [year]"),
+                )
+                *#sym.dot.c*
+                Rating: #review.rating
+            ]
         ]
     }
 })

@@ -163,6 +163,10 @@ body {
         }
 
         img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+
             border: 1px solid var(--colour-borders);
             box-shadow: 0.25rem 0.25rem var(--colour-borders);
         }
@@ -200,7 +204,6 @@ body {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
             gap: 1rem;
-            text-align: center;
         }
 
         img.coverart {
@@ -247,4 +250,8 @@ body {
             }
         }
     }
+}
+
+*.center {
+    text-align: center;
 }
