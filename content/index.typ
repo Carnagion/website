@@ -15,6 +15,8 @@
     none
 }
 
+#let slug(text) = lower(text).replace(regex("[^\\w\\d]+"), "-")
+
 #let this() = {
     let n = counter(document).get().last()
     query(document).map(doc => doc.location()).at(n - 1, default: here())
@@ -39,7 +41,7 @@
             html.meta(name: "charset", content: "utf-8")
             html.meta(name: "viewport", content: "width=device-width, initial-scale=1.0")
             context {
-                html.title(document.title)
+                html.title(stringify(document.title))
                 if document.description != none {
                     html.meta(name: "description", content: stringify(document.description))
                 }
@@ -57,6 +59,7 @@
             html.header(html.nav[
                 - #link("/")[About]
                 - #link("/blog")[Ramblings]
+                - #link("/music/reviews")[Music Reviews]
             ])
 
             html.main(html.article({

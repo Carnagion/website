@@ -1,4 +1,4 @@
-#import "index.typ": stringify, webpage
+#import "index.typ": slug, stringify, webpage
 
 #set document(title: [Ramblings])
 
@@ -14,6 +14,15 @@ Part of #link("https://www.catmonad.xyz/writing_group/")[The Writing Gaggle], a 
 
 All my posts are available as an #link("/blog/atom.xml")[Atom feed].
 
+#let display-status(status) = if status == "draft" [Draft] else {
+    let published = status.published
+    let updated = status.at("updated", default: none)
+    let fmt = "[day padding:none] [month repr:long] [year]"
+
+    [Published #html.time(datetime: published, strong(published.display(fmt)))]
+    if updated != none [ (updated #html.time(datetime: published, strong(updated.display(fmt))))]
+}
+
 #let post(
     status: "draft",
     content,
@@ -22,20 +31,13 @@ All my posts are available as an #link("/blog/atom.xml")[Atom feed].
     context [#metadata((
         // NOTE: We ensure that blog post filenames are always slugs of their titles. Additionally, Typst will error
         //       if this is not the case, as we use the path when linking to posts below.
-        path: "blog/" + lower(stringify(document.title)).replace(regex("[^\\w\\d]+"), "-") + ".html",
+        path: "blog/" + slug(stringify(document.title)) + ".html",
         title: document.title,
         description: document.description,
         status: status,
     )) <blogpost>]
 
-    set document(description: if status == "draft" [Draft] else {
-        let published = status.published
-        let updated = status.at("updated", default: none)
-        let fmt = "[day padding:none] [month repr:long] [year]"
-
-        [Published #html.time(datetime: published, strong(published.display(fmt)))]
-        if updated != none [ (updated #html.time(datetime: published, strong(updated.display(fmt))))]
-    })
+    set document(description: display-status(status))
 
     webpage(content)
 }
