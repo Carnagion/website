@@ -1,3 +1,5 @@
-image: rust:1.100
-command: cargo run --release
-public: .html
+image: alpine
+command: |
+  apk add typst just --no-cache
+  just build html
+public: html
