@@ -1,0 +1,229 @@
+@import "alegreya-sans.css";
+@import "libertinus-math.css";
+@import "gambetta.css";
+@import "recursive.css";
+
+:root {
+    /* Colours */
+    color-scheme: light;
+    --colour-background: light-dark(#fffff8, #151515);
+    --colour-text: light-dark(#111111, #dddddd);
+    --colour-links: light-dark(#1344c4, #7ca7ff);
+    --colour-anchors: light-dark(#63697c, #858a99);
+    --colour-borders: light-dark(#111111, #dddddd);
+
+    /* Fonts */
+    --font-text: Alegreya Sans;
+    --font-title: Gambetta;
+    --font-subtitle: Alegreya Sans;
+    --font-headings: Gambetta;
+    --font-code: Recursive;
+    --font-math: Libertinus Math;
+    --font-footnotes: Alegreya Sans;
+    --font-backrefs: Libertinus Math;
+
+    --size-regular: 16px;
+    --size-small: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@media screen and (width >=760px) {
+    & {
+        font-size: var(--size-regular);
+    }
+}
+
+@media screen and (width < 760px) {
+    & {
+        font-size: var(--size-small);
+    }
+}
+
+body {
+    margin: 0 auto;
+    padding: 1rem;
+
+    min-height: 100vh;
+    max-width: 760px;
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(min-content, 80ch);
+    align-items: start;
+
+    color: var(--colour-text);
+    background: var(--colour-background);
+
+    font-family: var(--font-text);
+    hyphens: auto;
+
+    a {
+        color: var(--colour-links);
+        text-decoration: none;
+
+        /* Only underline links when hovering over them */
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    code,
+    pre {
+        /* Disable hyphenation and prose-like wrapping for code blocks */
+        hyphens: none;
+        white-space: pre-wrap;
+
+        /* Ensure that Recursive is displayed in the monospace style */
+        font-family: var(--font-code);
+        font-variation-settings: "MONO" 1.0, "CASL" 0.0;
+        font-size: 1rem;
+    }
+
+    math {
+        font-family: var(--font-math);
+    }
+
+    >header {
+        grid-row: 1;
+        grid-column: 1;
+
+        padding: 1rem;
+
+        nav>ul {
+            display: flex;
+            margin: 0;
+
+            list-style: none;
+            padding-left: 0;
+
+            li {
+                display: inline-block;
+                margin-right: 1rem;
+            }
+        }
+    }
+
+    >main {
+        grid-row: 2;
+        grid-column: 1;
+
+        padding: 1rem;
+
+        font-size: 1.1rem;
+
+        /* NOTE: Only one <h1> per page according to CSS guidelines, so this can identify page titles without needing classes. */
+        h1 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin-top: 0;
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-headings);
+
+            /* Show anchors when hovering over sub-headings */
+            &:hover>.anchor {
+                &::before {
+                    content: "§";
+                    position: absolute;
+                    width: 1rem;
+                    margin-left: -1rem;
+                    color: var(--colour-anchors);
+                    cursor: pointer;
+                }
+
+                &:hover::before {
+                    color: var(--colour-text);
+                }
+            }
+        }
+
+        hr {
+            border-style: none;
+            background: var(--colour-borders);
+            height: 1px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        pre {
+            padding: 1rem;
+            border: 1px solid var(--colour-borders);
+            box-shadow: 0.25rem 0.25rem var(--colour-borders);
+
+            /* NOTE: Typst does not set the background colour for code blocks even when specified in the theme. */
+            background: #282828;
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: max-content auto;
+
+            dt {
+                grid-column: 1;
+                font-weight: 700;
+            }
+
+            dd {
+                grid-column: 2;
+            }
+        }
+
+        p.subtitle {
+            font-family: var(--font-subtitle);
+            font-size: 1rem;
+        }
+
+        time.published-at {
+            font-family: var(--font-subtitle);
+            font-size: 1rem;
+        }
+
+        ol.posts {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        section.footnotes {
+            font-family: var(--font-footnotes);
+            font-size: 1rem;
+
+            /* Align footnotes to main text with enough padding to accommodate up to double-digit item numbers */
+            ol {
+                margin-bottom: 0;
+                padding-left: 2ch;
+            }
+
+            a.backref {
+                /* NOTE: Alegreya Sans does not support the left hook arrow character, so we use Libertinus Sans instead. */
+                font-family: var(--font-backrefs);
+            }
+        }
+    }
+
+    >footer {
+        grid-row: 3;
+        grid-column: 1;
+
+        padding: 1rem;
+
+        nav>ul {
+            display: flex;
+            justify-content: space-between;
+
+            list-style: none;
+            padding-left: 0;
+
+            li {
+                display: inline-block;
+            }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Thin.ttf") format("truetype");
+    font-weight: 100;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-ThinItalic.ttf") format("truetype");
+    font-weight: 100;
+    font-display: swap;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-LightItalic.ttf") format("truetype");
+    font-weight: 300;
+    font-display: swap;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-MediumItalic.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Alegreya Sans";
+    src: url("/assets/fonts/alegreya-sans/AlegreyaSans-BoldItalic.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+    font-style: italic;
+}
