@@ -4,13 +4,15 @@
 @import "recursive.css";
 
 :root {
-    /* Colours */
-    color-scheme: light;
-    --colour-background: light-dark(#fffff8, #151515);
-    --colour-text: light-dark(#111111, #dddddd);
-    --colour-links: light-dark(#1344c4, #7ca7ff);
-    --colour-anchors: light-dark(#63697c, #858a99);
-    --colour-borders: light-dark(#111111, #dddddd);
+    /* Colours sourced from https://www.shadcn.io/colors and https://www.shadcn.io/theme/midnight-bloom */
+    color-scheme: light dark;
+    --colour-background: light-dark(oklch(1 0 0), oklch(0.145 0.008 326));
+    --colour-text: light-dark(oklch(0.145 0.008 326), oklch(0.985 0 0));
+    --colour-links: light-dark(oklch(51.1% 0.262 276.966), oklch(67.3% 0.182 276.935));
+    --colour-anchors: light-dark(oklch(0.542 0.034 322.5), oklch(0.711 0.019 323.02));
+    --colour-separators: light-dark(oklch(0.711 0.019 323.02), oklch(0.542 0.034 322.5));
+    --colour-borders: light-dark(oklch(0.145 0.008 326), oklch(0.542 0.034 322.5));
+    --colour-shadows: light-dark(oklch(0.145 0.008 326), #00000000);
 
     /* Fonts */
     --font-text: Alegreya Sans;
@@ -147,7 +149,7 @@ body {
 
         hr {
             border-style: none;
-            background: var(--colour-borders);
+            background: var(--colour-separators);
             height: 1px;
             margin-top: 2rem;
             margin-bottom: 2rem;
@@ -156,7 +158,7 @@ body {
         pre {
             padding: 1rem;
             border: 1px solid var(--colour-borders);
-            box-shadow: 0.25rem 0.25rem var(--colour-borders);
+            box-shadow: 0.25rem 0.25rem var(--colour-shadows);
 
             /* NOTE: Typst does not set the background colour for code blocks even when specified in the theme. */
             background: #282828;
@@ -168,7 +170,7 @@ body {
             margin-right: auto;
 
             border: 1px solid var(--colour-borders);
-            box-shadow: 0.25rem 0.25rem var(--colour-borders);
+            box-shadow: 0.25rem 0.25rem var(--colour-shadows);
         }
 
         dl {
