@@ -73,14 +73,25 @@
                     aria-label: label,
                 )
 
+                // NOTE: Typst exports SVGs included via `#image` as `<img>` nodes rather than inline `<svg>` nodes, so we need to manually render inline SVGs.
+                let svg(path) = {
+                    let root = xml(path).first()
+                    let render(node) = html.elem(
+                        node.tag,
+                        attrs: node.attrs,
+                        node.children.filter(child => type(child) == dictionary).map(render).join(),
+                    )
+                    render(root)
+                }
+
                 // NOTE: This is a pure HTML+CSS light/dark mode toggle copied from https://lyra.horse/blog/2025/08/you-dont-need-js, with a slight modification so that it shows up as a single 3-way toggle instead of 3 separate inputs.
                 html.fieldset(class: "theme", {
                     radio("auto", checked: true)
-                    html.label("Auto", ..("for": "theme:light"), aria-hidden: true)
+                    html.label(svg("icons/sun-moon.svg"), ..("for": "theme:light"), aria-hidden: true)
                     radio("light")
-                    html.label("Light", ..("for": "theme:dark"), aria-hidden: true)
+                    html.label(svg("icons/sun.svg"), ..("for": "theme:dark"), aria-hidden: true)
                     radio("dark")
-                    html.label("Dark", ..("for": "theme:auto"), aria-hidden: true)
+                    html.label(svg("icons/moon.svg"), ..("for": "theme:auto"), aria-hidden: true)
                 })
             })
 
