@@ -130,8 +130,20 @@ body {
             padding: 0;
             border: none;
 
-            label {
+            legend {
                 /* NOTE: Using `display: none` breaks accessibility, so we use this and `grid` on the container. */
+                grid-area: 1 / 1;
+                clip-path: rect(0 0 0 0);
+                width: 0;
+                height: 0;
+                padding: 0;
+                margin: 0;
+                border: none;
+                overflow: hidden;
+            }
+
+            label {
+                /* NOTE: See note above re: `display: none`. */
                 grid-area: 1 / 1;
                 opacity: 0;
 

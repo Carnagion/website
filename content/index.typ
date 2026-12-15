@@ -86,6 +86,8 @@
 
                 // NOTE: This is a pure HTML+CSS light/dark mode toggle copied from https://lyra.horse/blog/2025/08/you-dont-need-js, with a slight modification so that it shows up as a single 3-way toggle instead of 3 separate inputs.
                 html.fieldset(class: "theme", {
+                    html.legend[Toggle between light and dark mode]
+
                     radio("auto", checked: true)
                     html.label(svg("icons/sun-moon.svg"), ..("for": "theme:light"), aria-hidden: true)
                     radio("light")
