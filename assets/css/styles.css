@@ -5,7 +5,6 @@
 
 :root {
     /* Colours sourced from https://www.shadcn.io/colors and https://www.shadcn.io/theme/midnight-bloom */
-    color-scheme: light dark;
     --colour-background: light-dark(oklch(1 0 0), oklch(0.145 0.008 326));
     --colour-text: light-dark(oklch(0.145 0.008 326), oklch(0.985 0 0));
     --colour-links: light-dark(oklch(51.1% 0.262 276.966), oklch(67.3% 0.182 276.935));
@@ -13,6 +12,18 @@
     --colour-separators: light-dark(oklch(0.711 0.019 323.02), oklch(0.542 0.034 322.5));
     --colour-borders: light-dark(oklch(0.145 0.008 326), oklch(0.542 0.034 322.5));
     --colour-shadows: light-dark(oklch(0.145 0.008 326), #00000000);
+
+    &:has(input.auto:checked) {
+        color-scheme: light dark;
+    }
+
+    &:has(input.light:checked) {
+        color-scheme: light;
+    }
+
+    &:has(input.dark:checked) {
+        color-scheme: dark;
+    }
 
     /* Fonts */
     --font-text: Alegreya Sans;
@@ -94,6 +105,10 @@ body {
 
         padding: 1rem;
 
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
         nav>ul {
             display: flex;
             margin: 0;
@@ -104,6 +119,46 @@ body {
             li {
                 display: inline-block;
                 margin-right: 1rem;
+            }
+        }
+
+        /* NOTE: Cool HTML+CSS light/dark mode toggle copied from https://lyra.horse/blog/2025/08/you-dont-need-js,
+                 with a slight modification to appear as a single button rather than three separate ones side-by-side. */
+        fieldset.theme {
+            display: grid;
+
+            padding: 0;
+            border: none;
+
+            label {
+                /* NOTE: Using `display: none` breaks accessibility, so we use this and `grid` on the container. */
+                grid-area: 1 / 1;
+                opacity: 0;
+
+                cursor: pointer;
+                user-select: none;
+                pointer-events: none;
+
+                margin: 0;
+            }
+
+            input {
+                /* NOTE: See note above re: `display: none`. */
+                grid-area: 1 / 1;
+                opacity: 0;
+
+                margin: 0;
+
+                /* When an <input> is checked, the label that immediately follows it starts receiving pointer events.
+                   We then set up the labels in such a way (see `index.typ`) that the label following an <input> always
+                   points to the *next* <input> (i.e. the label next to "auto" actually points to "light", and the label
+                   next to "light" points to "dark", and so on). So when a label is clicked, it always activates the next
+                   state in the cycle. */
+                &:checked+label {
+                    opacity: 1;
+                    pointer-events: auto;
+                    z-index: 1;
+                }
             }
         }
     }

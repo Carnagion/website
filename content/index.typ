@@ -56,11 +56,33 @@
         })
 
         html.body({
-            html.header(html.nav[
-                - #link("/")[About]
-                - #link("/blog")[Ramblings]
-                - #link("/music/reviews")[Music Reviews]
-            ])
+            html.header({
+                html.nav[
+                    - #link("/")[About]
+                    - #link("/blog")[Ramblings]
+                    - #link("/music/reviews")[Music Reviews]
+                ]
+
+                let radio(label, checked: false) = html.input(
+                    type: "radio",
+                    name: "theme",
+                    id: "theme:" + lower(label),
+                    value: lower(label),
+                    checked: checked,
+                    class: lower(label),
+                    aria-label: label,
+                )
+
+                // NOTE: This is a pure HTML+CSS light/dark mode toggle copied from https://lyra.horse/blog/2025/08/you-dont-need-js, with a slight modification so that it shows up as a single 3-way toggle instead of 3 separate inputs.
+                html.fieldset(class: "theme", {
+                    radio("auto", checked: true)
+                    html.label("Auto", ..("for": "theme:light"), aria-hidden: true)
+                    radio("light")
+                    html.label("Light", ..("for": "theme:dark"), aria-hidden: true)
+                    radio("dark")
+                    html.label("Dark", ..("for": "theme:auto"), aria-hidden: true)
+                })
+            })
 
             html.main(html.article({
                 html.header({
@@ -74,8 +96,7 @@
                 content
 
                 context {
-                    // NOTE: Since queries match across all documents in bundled export, we need to filter out footnotes
-                    //       that do not belong to the current document.
+                    // NOTE: Since queries match across all documents in bundled export, we need to filter out footnotes that do not belong to the current document.
                     let footnotes = query(selector(footnote).within(this()))
                     if footnotes.len() > 0 {
                         divider()
