@@ -49,6 +49,16 @@
         html.a(..attrs, it.body)
     }
 
+    show heading: it => {
+        // NOTE: Typst turns level 1 headings into `<h2>` and so on. Only `#title()` becomes `<h1>`.
+        let tag = "h" + str(it.level + 1)
+        let id = slug(stringify(it.body))
+        html.elem(tag, attrs: (id: id), {
+            html.a(href: "#" + id, class: "anchor")
+            it.body
+        })
+    }
+
     html.html({
         html.head({
             html.meta(name: "charset", content: "utf-8")

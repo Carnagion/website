@@ -203,14 +203,13 @@ body {
             font-family: var(--font-headings);
 
             /* Show anchors when hovering over sub-headings */
-            &:hover>.anchor {
+            &:hover>a.anchor {
                 &::before {
-                    content: "§";
+                    content: "#";
                     position: absolute;
-                    width: 1rem;
-                    margin-left: -1rem;
-                    color: var(--colour-anchors);
-                    cursor: pointer;
+                    width: 1em;
+                    margin-left: -1em;
+                    color: var(--colour-separators);
                 }
 
                 &:hover::before {
