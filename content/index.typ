@@ -36,6 +36,19 @@
     set raw(tab-size: 4, syntaxes: ("../assets/themes/rust.sublime-syntax",))
     show raw.where(block: true): set raw(theme: "../assets/themes/gruvbox.tmtheme")
 
+    // NOTE: Typst uses full paths when linking to other documents, which means including the `.html` at the end or a `#` fragment at the end if linking to the current page. Both of these are quite unaesthetic, so we simply remove them from generated links here. Doing this via a `show` rule on `#link` is also possible, but that would then render Typst unable to verify that the link destination is actually a valid label.
+    show html.elem.where(tag: "a"): it => {
+        let href = it.attrs.href
+        let attrs = if href.ends-with(".html") {
+            it.attrs + (href: href.trim(".html", at: end, repeat: false))
+        } else if href.ends-with("#") {
+            it.attrs + (href: href.trim("#", at: end, repeat: false))
+        } else {
+            return it
+        }
+        html.a(..attrs, it.body)
+    }
+
     html.html({
         html.head({
             html.meta(name: "charset", content: "utf-8")
